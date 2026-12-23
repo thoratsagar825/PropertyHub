@@ -1,0 +1,29 @@
+# Server
+server.port=8080
+
+# PostgreSQL DataSource
+spring.datasource.url=jdbc:postgresql://localhost:5432/propertyhub
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_DATABASE_PASSWORD
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# JPA / Hibernate
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.open-in-view=false
+
+# JWT
+jwt.secret=YOUR_JWT_SECRET
+jwt.expiration-ms=YOUR_JWT_EXPIRATION
+
+# File Upload
+spring.servlet.multipart.enabled=true
+spring.servlet.multipart.max-file-size=5MB
+spring.servlet.multipart.max-request-size=25MB
+app.upload.dir=uploads/property-images
+
+# Logging
+logging.level.com.propertyhub=DEBUG
+logging.level.org.springframework.security=INFO

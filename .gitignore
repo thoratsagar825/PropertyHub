@@ -1,0 +1,33 @@
+﻿# Frontend
+node_modules/
+build/
+
+# Backend
+propertyhub-backend/target/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Uploaded property images
+uploads/
+propertyhub-backend/uploads/
+
+# Local configuration
+application-local.properties
+propertyhub-backend/src/main/resources/application.properties
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+propertyhub-backend/startup-error.txt

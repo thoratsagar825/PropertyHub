@@ -1,0 +1,261 @@
+{
+  "info": {
+    "name": "PropertyHub API",
+    "description": "REST API collection for the PropertyHub backend. Set the collection variable baseUrl (default http://localhost:8080/api) and token after logging in.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" },
+    { "key": "propertyId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Seller\",\n  \"email\": \"jane.seller@example.com\",\n  \"password\": \"password123\",\n  \"phoneNumber\": \"+919876543210\",\n  \"whatsappNumber\": \"+919876543210\",\n  \"role\": \"SELLER\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane.seller@example.com\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Properties",
+      "item": [
+        {
+          "name": "Add Property (Seller)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/properties",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"3BHK Apartment\",\n  \"description\": \"Spacious apartment near city center\",\n  \"price\": 7500000,\n  \"location\": \"Kothrud\",\n  \"city\": \"Pune\",\n  \"state\": \"Maharashtra\",\n  \"propertyType\": \"APARTMENT\",\n  \"area\": 1250,\n  \"bedrooms\": 3,\n  \"bathrooms\": 2,\n  \"images\": [\"https://example.com/photo.jpg\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Properties",
+          "request": { "method": "GET", "url": "{{baseUrl}}/properties" }
+        },
+        {
+          "name": "Get Property By ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/properties/{{propertyId}}" }
+        },
+        {
+          "name": "Update Property",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/properties/{{propertyId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"3BHK Apartment - Updated\",\n  \"price\": 7200000,\n  \"propertyType\": \"APARTMENT\",\n  \"city\": \"Pune\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Property",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/properties/{{propertyId}}"
+          }
+        },
+        {
+          "name": "Search Properties",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/properties/search?city=Pune&minPrice=1000000&maxPrice=10000000&sortBy=priceLowToHigh"
+          }
+        },
+        {
+          "name": "My Properties (Seller)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/properties/my-properties"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Land",
+      "item": [
+        {
+          "name": "Add Land",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/land",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"2 Acre Agricultural Land\",\n  \"price\": 3500000,\n  \"city\": \"Pune\",\n  \"propertyType\": \"LAND\",\n  \"landType\": \"AGRICULTURAL\",\n  \"plotSize\": 2,\n  \"areaUnit\": \"ACRE\",\n  \"locationDetails\": \"Near highway, survey no. 45\"\n}"
+            }
+          }
+        },
+        { "name": "Get All Land", "request": { "method": "GET", "url": "{{baseUrl}}/land" } },
+        { "name": "Search Land", "request": { "method": "GET", "url": "{{baseUrl}}/land/search?city=Pune" } }
+      ]
+    },
+    {
+      "name": "Favorites (Buyer)",
+      "item": [
+        {
+          "name": "Add Favorite",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/favorites/{{propertyId}}"
+          }
+        },
+        {
+          "name": "Remove Favorite",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/favorites/{{propertyId}}"
+          }
+        },
+        {
+          "name": "Get My Favorites",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/favorites"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enquiries",
+      "item": [
+        {
+          "name": "Send Enquiry (Buyer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/enquiries",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": {{propertyId}},\n  \"message\": \"Hello, I am interested in your property listed on PropertyHub.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Seller Enquiries",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/enquiries/seller"
+          }
+        },
+        {
+          "name": "Get Buyer Enquiries",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/enquiries/buyer"
+          }
+        },
+        {
+          "name": "Update Enquiry Status (Seller)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": "{{baseUrl}}/enquiries/1/status",
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"RESPONDED\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/users"
+          }
+        },
+        {
+          "name": "Get All Properties",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/properties"
+          }
+        },
+        {
+          "name": "Approve Property",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/properties/{{propertyId}}/approve"
+          }
+        },
+        {
+          "name": "Reject Property",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/properties/{{propertyId}}/reject"
+          }
+        },
+        {
+          "name": "Delete Property",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/properties/{{propertyId}}"
+          }
+        },
+        {
+          "name": "Get Reports",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/reports"
+          }
+        }
+      ]
+    }
+  ]
+}
